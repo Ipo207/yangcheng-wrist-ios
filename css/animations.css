@@ -1,0 +1,132 @@
+/* 羊城出行 · 动效库：背景极光、入场编排、微交互 */
+
+/* ---------------------------------------------------------------- 背景极光（缓慢漂移，不抢视线） */
+@keyframes blobA {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(70px, 60px) scale(1.18); }
+}
+@keyframes blobB {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-60px, 80px) scale(1.2); }
+}
+@keyframes blobC {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, -70px) scale(1.12); }
+}
+@keyframes blobD {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-50px, -80px) scale(1.14); }
+}
+@keyframes blobE {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(70px, 50px) scale(0.88); }
+}
+
+/* ---------------------------------------------------------------- 通用微交互 */
+@keyframes dotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(111, 231, 178, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(111, 231, 178, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(111, 231, 178, 0); }
+}
+
+@keyframes btnSheen {
+  0% { left: -60%; }
+  55%, 100% { left: 135%; }
+}
+
+@keyframes splashIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.86); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes riseIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes viewIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(0.55) rotate(-12deg); }
+  55% { transform: scale(1.38) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes bigTick {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes trainPulse {
+  0%, 100% { box-shadow: 0 4px 12px -2px rgba(70, 130, 255, 0.6), inset 0 1px 0 #fff; }
+  50% { box-shadow: 0 0 22px 4px rgba(111, 231, 178, 0.75), inset 0 1px 0 #fff; }
+}
+
+@keyframes swapSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(0.86); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes busGlide {
+  0% { left: 8px; }
+  100% { left: calc(100% - 46px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* ---------------------------------------------------------------- 入场编排 */
+.stagger {
+  /* 用 backwards 而不是 both：动画结束后不保留 transform，避免覆盖 :active 的按压缩放 */
+  animation: riseIn 0.62s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 46ms + 30ms);
+}
+
+.st-list .stagger {
+  animation-delay: calc(var(--i, 0) * 24ms + 70ms);
+}
+
+.view {
+  animation: viewIn 0.42s var(--ease-out) backwards;
+}
+
+.shaking {
+  animation: shake 0.46s ease both !important;
+}
+
+/* 底部导航被 sheet 顶起前收起的小细节由 JS 切换 .tucked */
+/* 抽屉内的分段滑块与轨道由 glass.css 里的 transition 驱动 */
+
+/* ---------------------------------------------------------------- 无障碍：尊重“减弱动态效果” */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .blob { animation: none !important; }
+  .stagger, .view { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .btn-primary::after { display: none; }
+  .arr-train, .bus-vehicle { transition: none !important; animation: none !important; }
+}
+
+/* 不支持 backdrop-filter 的旧浏览器：加深玻璃底色保证可读 */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass { background: linear-gradient(158deg, rgba(44, 56, 84, 0.88), rgba(16, 21, 34, 0.92)); }
+  .tabbar { background: rgba(18, 24, 38, 0.94); }
+  .sheet { background: rgba(16, 21, 34, 0.97); }
+  .banner.banner-soon { background: linear-gradient(140deg, rgba(110, 68, 24, 0.95), rgba(34, 24, 14, 0.96)); }
+  .banner.banner-open { background: linear-gradient(140deg, rgba(18, 90, 72, 0.95), rgba(12, 30, 32, 0.96)); }
+}

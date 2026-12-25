@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05070d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="羊城出行">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="羊城出行 · 适配液态玻璃（Liquid Glass）的广州地铁 / 公交离线助手，支持到站倒计时、换乘规划与实时动画。">
+  <title>羊城出行 · 广州地铁公交</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/glass.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+  <!-- 流动的极光背景：玻璃层下面透出来的彩色光斑，让 backdrop-filter 有真实的“液态”折射感 -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="blob b5"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div id="app" class="app"></div>
+
+  <!-- 悬浮液态玻璃底栏 -->
+  <nav id="tabbar" class="tabbar" aria-label="主导航">
+    <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+    <button class="tab" data-tab="home" data-go="#/home" aria-label="首页">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19z"/></svg>
+      <span>首页</span>
+    </button>
+    <button class="tab" data-tab="metro" data-go="#/metro" aria-label="地铁">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.7 12 2.3l3 2.4"/><rect x="5" y="4.7" width="14" height="13.8" rx="4"/><path d="M5 12h14M9 18.5 7.6 21M15 18.5 16.4 21"/></svg>
+      <span>地铁</span>
+    </button>
+    <button class="tab" data-tab="plan" data-go="#/plan" aria-label="换乘">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19V9a3 3 0 0 1 6 0v6a3 3 0 0 0 6 0V5"/><circle cx="6" cy="19" r="1.8"/><path d="m16 3-2 2 2 2"/></svg>
+      <span>换乘</span>
+    </button>
+    <button class="tab" data-tab="bus" data-go="#/bus" aria-label="公交">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="15" rx="4"/><path d="M4 11h16M7 18.5V21M17 18.5V21"/></svg>
+      <span>公交</span>
+    </button>
+  </nav>
+
+  <div id="sheet-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <!-- 启动画面：液态玻璃 Logo 展开 + 模糊消散 -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-glass">
+      <img src="./assets/icons/icon-180.png" alt="" width="84" height="84">
+      <div class="splash-text">
+        <strong>羊城出行</strong>
+        <span>Liquid Glass · 广州地铁公交</span>
+      </div>
+    </div>
+  </div>
+
+  <noscript>需要开启 JavaScript 才能使用羊城出行。</noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
